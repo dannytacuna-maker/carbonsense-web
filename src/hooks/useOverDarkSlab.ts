@@ -1,7 +1,7 @@
 "use client";
 
 import { useMotionValueEvent, useScroll } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const HEADER_H = 72;
 
@@ -10,33 +10,49 @@ export function useOverDarkSlab(pathname: string) {
   const [solid, setSolid] = useState(false);
   const [overDarkSlab, setOverDarkSlab] = useState(false);
   const onArticlesLibrary = pathname === "/articles";
+  const solidRef = useRef(false);
+  const darkRef = useRef(false);
+  const frameRef = useRef(0);
 
-  const syncDarkSlab = () => {
-    if (onArticlesLibrary) {
-      setOverDarkSlab(true);
-      return;
+  const sync = (y: number) => {
+    const nextSolid = y > 16;
+    if (nextSolid !== solidRef.current) {
+      solidRef.current = nextSolid;
+      setSolid(nextSolid);
     }
-    const section =
-      document.getElementById("recent-pieces") ??
-      document.getElementById("articles-library");
-    if (!section) {
-      setOverDarkSlab(false);
-      return;
+
+    let nextDark = onArticlesLibrary;
+    if (!onArticlesLibrary) {
+      const section =
+        document.getElementById("recent-pieces") ??
+        document.getElementById("articles-library");
+      if (section) {
+        const rect = section.getBoundingClientRect();
+        nextDark = rect.top < HEADER_H && rect.bottom > 0;
+      } else {
+        nextDark = false;
+      }
     }
-    const rect = section.getBoundingClientRect();
-    // Header overlaps the dark slab while any part of the slab is under the bar
-    setOverDarkSlab(rect.top < HEADER_H && rect.bottom > 0);
+
+    if (nextDark !== darkRef.current) {
+      darkRef.current = nextDark;
+      setOverDarkSlab(nextDark);
+    }
   };
 
   useMotionValueEvent(scrollY, "change", (y) => {
-    setSolid(y > 16);
-    syncDarkSlab();
+    cancelAnimationFrame(frameRef.current);
+    frameRef.current = requestAnimationFrame(() => sync(y));
   });
 
   useEffect(() => {
-    syncDarkSlab();
-    window.addEventListener("resize", syncDarkSlab);
-    return () => window.removeEventListener("resize", syncDarkSlab);
+    sync(window.scrollY);
+    const onResize = () => sync(window.scrollY);
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => {
+      cancelAnimationFrame(frameRef.current);
+      window.removeEventListener("resize", onResize);
+    };
   }, [pathname, onArticlesLibrary]);
 
   return {

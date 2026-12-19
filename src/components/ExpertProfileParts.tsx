@@ -55,7 +55,7 @@ export function ProfileCopy({ author }: { author: Author }) {
       </Link>
 
       <div className="mt-6 flex flex-wrap items-center gap-4">
-        <h1 className="text-4xl font-medium tracking-tight text-ink md:text-5xl">
+        <h1 className="display text-4xl font-medium tracking-tight text-ink md:text-5xl">
           {author.name}
         </h1>
         <ProfileSocial author={author} />

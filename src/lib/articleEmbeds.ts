@@ -1,4 +1,3 @@
-// Mammoth migration placeholders → hosted Plotly pages
 const EMBED_SRC: Record<string, { src: string; minHeight: number; title: string }> = {
   "es_dashboard_tabs.html": {
     src: "/assets/es_dashboard_tabs.html",

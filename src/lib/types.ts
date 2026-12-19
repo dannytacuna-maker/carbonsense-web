@@ -2,7 +2,6 @@ export type Author = {
   name: string;
   slug: string;
   avatar: string;
-  /** Large portrait for the expert page when it differs from the grid cutout */
   portfolioAvatar?: string;
   role: string;
   profession: string;

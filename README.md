@@ -14,13 +14,14 @@ Next.js site for [Carbon Sense](https://carbonsense.net) — climate economics d
 ## Local setup
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
 ```bash
+npm run lint
 npm run build   # production build
 npm run start   # serve the build
 ```
@@ -48,13 +49,15 @@ Point `carbonsense.net` DNS to the Vercel project when you are ready to go live 
 | Site name, nav, experts, article list | `src/lib/content.ts` |
 | Article body HTML | `src/content/articles/*.html` |
 | Expert photos | `public/experts/` |
+| Homepage reel and poster | `public/hero/carbon-sense-hero-*` |
+| Climate card videos and posters | `public/indicators/` |
 | Brand / favicons | `public/brand/` |
 | Interactive Spain charts | `public/assets/` |
 | Article hero images | `public/assets/article_imgs/` |
 
 ## Repo handoff
 
-1. Transfer or invite collaborators on GitHub:  
+1. Transfer or invite collaborators on GitHub:
    https://github.com/dannytacuna-maker/carbonsense-web
 2. In Vercel → Project → Settings → Git, confirm the same repo is connected and the team owns the project.
 3. Transfer the Vercel project to the client team if needed (Settings → General → Transfer).

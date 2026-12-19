@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion, useReducedMotion } from "motion/react";
 import { useRef } from "react";
@@ -31,28 +31,28 @@ export function HeroCentered({ latestHref }: HeroCenteredProps) {
   useHeroVideo(videoRef, reduce);
 
   return (
-    <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-white pt-[72px]">
+    <section className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-white pt-[72px]">
       <HeroBackdrop videoRef={videoRef} reduce={reduce} />
 
       <div className="relative z-[1] mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-5 pb-[clamp(8rem,24vh,14rem)] pt-6 text-center sm:pt-8 md:max-w-5xl md:px-8">
         <div className="flex w-full translate-y-[clamp(0.75rem,3vh,2.25rem)] flex-col items-center">
           <motion.h1
             {...heroPop(reduce, 0.06)}
-            className="display max-w-3xl text-[clamp(2.1rem,5.2vw,3.85rem)] leading-[1.08] tracking-tight text-ink"
+            className="display max-w-[680px] text-balance text-4xl leading-none tracking-tight md:text-5xl lg:text-6xl"
           >
-            Climate{" "}
+            <span className="hero-heading-fade">Climate </span>
             <span className="font-semibold text-accent">economics</span>
-            {", clearly "}
-            <span className="font-semibold">reasoned</span>
-            {"."}
+            <span className="hero-heading-fade">, clearly </span>
+            <span className="hero-heading-fade font-semibold">reasoned</span>
+            <span className="hero-heading-fade">.</span>
           </motion.h1>
 
           <motion.p
             {...heroPop(reduce, 0.12)}
-            className="mt-4 max-w-xl text-base leading-relaxed text-muted md:mt-5 md:text-lg"
+            className="mt-4 max-w-[680px] text-pretty text-base leading-relaxed text-muted md:mt-5 md:text-lg"
           >
-            For curious thinkers who want to cut through the noise — clear analysis on where climate
-            economics and policy are taking us, and why the trade-offs matter.
+            For curious thinkers who want to cut through the noise: clear analysis on where climate
+            economics and policy are taking us, and why the trade offs matter.
           </motion.p>
 
           <motion.div

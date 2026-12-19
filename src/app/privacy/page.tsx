@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Reveal } from "@/components/Reveal";
 import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -9,10 +8,10 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="pt-[72px]">
+    <div className="legal-page pt-[72px]">
       <section className="py-16 md:py-24">
         <div className="mx-auto max-w-2xl px-5 md:px-8">
-          <Reveal>
+          <div>
             <h1 className="display text-4xl text-ink">Privacy</h1>
             <div className="mt-8 space-y-4 text-muted leading-relaxed">
               <p>
@@ -36,7 +35,7 @@ export default function PrivacyPage() {
                 .
               </p>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
     </div>

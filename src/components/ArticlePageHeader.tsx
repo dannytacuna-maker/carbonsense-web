@@ -1,3 +1,5 @@
+import { Cover } from "./EditorialMotion";
+import { coverFor } from "@/lib/cover";
 import Image from "next/image";
 import Link from "next/link";
 import { getAuthor } from "@/lib/content";
@@ -36,11 +38,11 @@ function ArticleAuthors({ authors }: { authors: Article["authors"] }) {
                 />
               ) : null}
               {href ? (
-                <Link href={href} className="font-medium text-[#2b6cb0] hover:underline">
+                <Link href={href} className="font-medium text-white underline hover:underline">
                   {name}
                 </Link>
               ) : (
-                <span className="font-medium text-[#2a2f2e]">{name}</span>
+                <span className="font-medium text-white">{name}</span>
               )}
             </span>
           );
@@ -52,31 +54,17 @@ function ArticleAuthors({ authors }: { authors: Article["authors"] }) {
 
 export function ArticlePageHeader({ article }: { article: Article }) {
   return (
-    <header className="border-b border-[var(--line)] px-5 pb-8 pt-12 md:px-8 md:pb-10 md:pt-14">
-      <div className="mx-auto max-w-[1100px]">
-        <h1 className="display max-w-4xl text-[clamp(2rem,3.5vw,3.25rem)] leading-[1.15] tracking-tight text-[#10241d]">
-          {article.title}
-        </h1>
-
-        <div className="article-meta mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.95rem] text-[#6d7a75]">
+    <Cover image={coverFor(article)}>
+      <Link href="/articles" className="cover-back">← All articles</Link>
+      <div>
+        <h1 className="display">{article.title}</h1>
+        <p>{article.deck}</p>
+        <div className="cover-meta">
           <ArticleAuthors authors={article.authors} />
-
-          <span className="meta-sep text-[#c5ccc8]" aria-hidden>
-            •
-          </span>
-          <time className="meta-item" dateTime={article.date}>
-            {formatArticleDate(article.date)}
-          </time>
-          <span className="meta-sep text-[#c5ccc8]" aria-hidden>
-            •
-          </span>
-          <span className="meta-item">{article.readTime} min read</span>
+          <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
+          <span>{article.readTime} min read</span>
         </div>
-
-        <p className="mt-4 max-w-3xl text-[1.125rem] leading-relaxed text-[#6d7a75]">
-          {article.deck}
-        </p>
       </div>
-    </header>
+    </Cover>
   );
 }

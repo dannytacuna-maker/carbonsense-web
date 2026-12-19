@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { MagneticButton } from "@/components/MagneticButton";
-import { Reveal } from "@/components/Reveal";
+import { Cover, ScrollLine } from "@/components/EditorialMotion";
 import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -42,41 +42,23 @@ const ways = [
 export default function SupportPage() {
   return (
     <div className="pt-[72px]">
-      <section className="relative overflow-hidden py-20 md:py-28">
-        <div className="ambient opacity-45" />
-        <div className="relative mx-auto max-w-4xl px-5 md:px-8">
-          <Reveal>
-            <p className="mono text-[0.7rem] uppercase tracking-[0.18em] text-accent">Support</p>
-            <h1 className="display mt-3 text-4xl text-ink md:text-5xl">Support our work</h1>
-            <p className="mt-5 max-w-2xl text-muted leading-relaxed">
-              If you value the work we do, we would be grateful for your support — reading, sharing,
-              reviewing, and helping fund independent climate-economics analysis.
-            </p>
-          </Reveal>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-5">
-            {ways.map((way, i) => (
-              <Reveal key={way.title} delay={i * 0.06} className="h-full">
-                <div className="flex h-full flex-col justify-between gap-6 rounded-2xl border border-[var(--line)] bg-[var(--bg-panel)] p-6 transition duration-300 hover:border-accent/40">
-                  <div>
-                    <h2 className="display text-xl text-ink">{way.title}</h2>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{way.body}</p>
-                  </div>
-                  <div>
-                    <MagneticButton
-                      href={way.href}
-                      external
-                      variant="primary"
-                      lead={way.lead}
-                      trailing={way.trailing}
-                      arrow
-                    />
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+      <Cover image="/hero/wind.jpg">
+        <div>
+          <h1 className="display">Support our work</h1>
+          <p>Help more people discover independent climate economics writing. Share an essay, leave a review or fund our next piece.</p>
         </div>
-      </section>
+      </Cover>
+      <div className="support-lines">
+        {ways.map(way => (
+          <ScrollLine key={way.title}>
+            <section>
+            <h2 className="display">{way.title}</h2>
+            <p>{way.body}</p>
+            <MagneticButton href={way.href} external lead={way.lead} trailing={way.trailing} arrow />
+            </section>
+          </ScrollLine>
+        ))}
+      </div>
     </div>
   );
 }

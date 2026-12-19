@@ -1,11 +1,9 @@
 import type Lenis from "lenis";
 
-/** Align hash targets with the fixed header (72px) so dark-slab color sync flips on arrival. */
 export const HASH_OFFSET = -72;
 
 export function shouldUseLenis() {
   if (typeof window === "undefined") return false;
-  // Skip heavy smooth-scroll on low-power / battery-saver / reduced-motion machines
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   const cores = navigator.hardwareConcurrency ?? 8;
   if (cores > 0 && cores <= 4) return false;

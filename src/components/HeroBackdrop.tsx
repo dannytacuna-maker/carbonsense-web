@@ -18,14 +18,13 @@ export function HeroBackdrop({
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
         poster="/hero/earth-poster.jpg"
         disablePictureInPicture
       >
         <source src="/hero/earth-hero.mp4" type="video/mp4" />
       </video>
       {reduce ? (
-        // eslint-disable-next-line @next/next/no-img-element
         <img
           src="/hero/earth-poster.jpg"
           alt=""

@@ -19,11 +19,11 @@ export function SmoothScroll() {
     }
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 0.9,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.2,
-      wheelMultiplier: 1,
+      touchMultiplier: 1,
+      wheelMultiplier: 0.92,
       anchors: false,
     });
     lenisRef.current = lenis;
@@ -64,7 +64,6 @@ export function SmoothScroll() {
     const lenis = lenisRef.current;
     const hash = window.location.hash;
 
-    // Cross-route hash links: wait for paint; content may mount a frame later.
     if (hash) {
       requestAnimationFrame(() => {
         if (jumpToHash(hash, lenis, true)) return;

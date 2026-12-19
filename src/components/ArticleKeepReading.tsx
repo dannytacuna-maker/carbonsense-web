@@ -5,7 +5,7 @@ import type { Article } from "@/lib/types";
 
 export function ArticleKeepReading({ related }: { related: Article[] }) {
   return (
-    <section className="border-t border-[var(--line)] bg-[#232323] py-16 md:py-20">
+    <section className="border-t border-[var(--line)] bg-[var(--forest)] py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
           <h2 className="display text-2xl text-white md:text-3xl">Keep reading</h2>

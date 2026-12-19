@@ -1,3 +1,4 @@
+import { ScrollWordmark } from "./EditorialMotion";
 import Link from "next/link";
 import { CarbonLogo } from "@/components/CarbonLogo";
 import { IconEmail, IconLinkedIn, IconSubstack } from "@/components/Icons";
@@ -5,7 +6,7 @@ import { navLinks, site } from "@/lib/content";
 
 export function Footer() {
   return (
-    <footer className="relative z-20 mt-auto border-t border-[var(--line)] bg-[var(--bg-elevated)]">
+    <footer className="edition-footer relative z-20 mt-auto border-t border-[var(--line)] bg-[var(--bg-elevated)]">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
         <div>
           <div className="flex items-center gap-3">
@@ -23,14 +24,19 @@ export function Footer() {
           <ul className="mt-4 space-y-2 text-sm">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-ink/90 transition hover:text-accent">
+                <Link href={l.href} className="footer-link">
                   {l.label}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/privacy" className="text-ink/90 transition hover:text-accent">
+              <Link href="/privacy" className="footer-link">
                 Privacy
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms" className="footer-link">
+                Terms
               </Link>
             </li>
           </ul>
@@ -42,7 +48,7 @@ export function Footer() {
           <div className="mt-4 flex items-center gap-3">
             <a
               href={`mailto:${site.email}`}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] text-ink transition hover:border-accent hover:text-accent"
+              className="footer-icon"
               aria-label={`Email ${site.email}`}
             >
               <IconEmail className="h-[18px] w-[18px]" />
@@ -51,7 +57,7 @@ export function Footer() {
               href={site.linkedIn}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] text-ink transition hover:border-accent hover:text-accent"
+              className="footer-icon"
               aria-label="Carbon Sense on LinkedIn"
             >
               <IconLinkedIn className="h-[18px] w-[18px]" />
@@ -60,7 +66,7 @@ export function Footer() {
               href={site.substack}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] text-ink transition hover:border-accent hover:text-accent"
+              className="footer-icon"
               aria-label="Carbon Sense on Substack"
             >
               <IconSubstack className="h-[17px] w-[17px]" />
@@ -68,6 +74,7 @@ export function Footer() {
           </div>
         </div>
       </div>
+      <ScrollWordmark />
       <div className="border-t border-[var(--line)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 text-xs text-muted md:px-8">
           <span>© {new Date().getFullYear()} Carbon Sense</span>

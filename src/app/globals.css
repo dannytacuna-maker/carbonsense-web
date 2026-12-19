@@ -44,7 +44,7 @@
 }
 
 html {
-  scroll-behavior: auto; /* Lenis owns smooth gliding scroll */
+  scroll-behavior: auto;
 }
 
 html.lenis,
@@ -82,8 +82,20 @@ img {
   position: fixed;
   inset: 0;
   z-index: 50;
-  opacity: 0.02;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.015;
+  contain: strict;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.tagline-letter {
+  display: inline-block;
+  color: var(--ink);
+  opacity: 0.28;
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tagline-letter.is-on {
+  opacity: 1;
 }
 
 .display {
@@ -98,9 +110,68 @@ img {
   letter-spacing: 0.04em;
 }
 
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 100;
+  transform: translateY(-160%);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.hero-heading-fade {
+  background-image: linear-gradient(90deg, #000000 0%, #666666 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.footer-link {
+  color: color-mix(in srgb, var(--ink) 90%, transparent);
+  transition: color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-link:hover {
+  color: var(--accent);
+}
+
+.footer-icon {
+  display: inline-flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  transition:
+    border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-icon:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.footer-icon:active {
+  transform: scale(0.98);
+}
+
 .nav-link {
   color: #5a6b62;
-  transition: color 0.2s ease;
+  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-link:hover,
@@ -164,7 +235,7 @@ img {
 }
 
 .hero-pill {
-  --pill-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --pill-ease: cubic-bezier(0.22, 1, 0.36, 1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -266,7 +337,6 @@ img {
   }
 }
 
-/* Article reading chrome */
 .article-page {
   --article-heading: #10241d;
   --article-body: #1b2622;
@@ -315,9 +385,9 @@ img {
   color: #4b5552;
   text-decoration: none;
   transition:
-    color 0.15s ease,
-    background 0.15s ease,
-    border-color 0.15s ease;
+    color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .article-toc .toc-list a:hover,
@@ -351,7 +421,6 @@ img {
   margin: 2rem 0 0.85rem;
   color: var(--article-heading);
   border-bottom: none;
-  /* Clear fixed header when jumping via On this page / hash links */
   scroll-margin-top: 7rem;
 }
 
@@ -373,7 +442,9 @@ img {
 
 .portrait-reveal-img {
   filter: grayscale(1);
-  transition: filter 0.55s ease;
+  transition:
+    filter 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .group:hover .portrait-reveal-img,
@@ -381,54 +452,9 @@ img {
   filter: grayscale(0);
 }
 
-.portrait-reveal-wave {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(
-    to top,
-    transparent 0%,
-    rgba(63, 191, 127, 0.15) 28%,
-    rgba(63, 191, 127, 0.72) 48%,
-    rgba(126, 240, 176, 0.55) 58%,
-    rgba(63, 191, 127, 0.15) 72%,
-    transparent 100%
-  );
-  background-size: 100% 220%;
-  background-position: center 120%;
-  mix-blend-mode: color;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .group:hover .portrait-reveal-wave {
-    animation: portrait-green-wave 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-}
-
-@keyframes portrait-green-wave {
-  0% {
-    opacity: 0;
-    background-position: center 120%;
-  }
-  18% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    background-position: center -40%;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .portrait-reveal-img {
-    transition-duration: 0.01ms;
-  }
-
-  .group:hover .portrait-reveal-wave {
-    animation: none;
-    opacity: 0;
+    transition: none;
   }
 }
 
@@ -453,11 +479,12 @@ img {
   position: relative;
   margin: 1.6rem 0;
   padding: 1rem 1.4rem;
-  border-left: 4px solid var(--article-quote-border);
-  border-radius: 0 16px 16px 0;
+  border: 1px solid var(--article-quote-border);
+  border-radius: 16px;
   background: var(--article-quote-bg);
   color: var(--article-body);
-  font-style: italic;
+  font-style: normal;
+  font-weight: 500;
 }
 
 .prose-article ul,
@@ -515,7 +542,6 @@ img {
   padding: 0.5rem 0.65rem;
 }
 
-/* Article hover preview — kept outside the reduce-motion nuke so clients still see it */
 .article-card-preview {
   opacity: 0;
   transform: translateY(12px);
@@ -524,10 +550,12 @@ img {
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.article-card:hover .article-card-preview,
-.article-card:focus-within .article-card-preview {
-  opacity: 1;
-  transform: translateY(0);
+@media (hover: hover) and (pointer: fine) {
+  .article-card:hover .article-card-preview,
+  .article-card:focus-within .article-card-preview {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -535,14 +563,17 @@ img {
     scroll-behavior: auto;
   }
 
-  /* Soften page entrance animations — do NOT zero out hover UI (article previews, pills) */
   .motion-safe-only,
   [data-framer-component] {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
 
+  .tagline-letter {
+    transition: none;
+  }
+
   .article-card-preview {
-    transition-duration: 0.01ms;
+    transition: none;
   }
 }

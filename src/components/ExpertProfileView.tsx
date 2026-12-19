@@ -43,20 +43,20 @@ export function ExpertProfileView({
 
   return (
     <div className="pt-[72px]">
-      <section className="relative mx-auto grid min-h-[calc(100svh-72px)] max-w-6xl items-end gap-8 overflow-hidden px-5 pb-0 pt-10 md:grid-cols-[minmax(0,0.85fr)_minmax(480px,1.35fr)] md:gap-8 md:px-8 md:pt-12 lg:grid-cols-[minmax(0,0.75fr)_minmax(560px,1.5fr)] lg:overflow-visible">
+      <section className="expert-spread">
         <motion.div
-          className="order-2 self-center pb-12 md:order-1 md:pb-16 md:pt-4"
-          initial={reduce ? false : { opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
+          className="expert-copy"
+          initial={false}
+          whileInView={reduce ? undefined : { opacity: [.65, 1] }} viewport={{ once: true }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           <ProfileCopy author={author} />
         </motion.div>
 
         <motion.div
-          className="order-1 group relative mx-auto aspect-square w-full max-w-lg self-end md:order-2 md:mx-0 md:max-w-none md:min-h-[min(70vh,720px)] md:w-full lg:min-h-[min(78vh,820px)] lg:origin-bottom lg:scale-[1.08]"
-          initial={reduce ? false : { opacity: 0, x: 72 }}
-          animate={{ opacity: 1, x: 0 }}
+          className="expert-picture group"
+          initial={false}
+          whileInView={reduce ? undefined : { clipPath: ["inset(0 0 15%)", "inset(0 0 0%)"] }} viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         >
           <ExpertPortrait

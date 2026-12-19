@@ -53,3 +53,11 @@ public/brand/identity-sheet.jpg
 public/brand/identity-sheet-v2.jpg
 public/brand/mark/detect-*.png
 public/brand/mark/from-sheet*.png
+
+# Local design references
+/CURSOR FILES/mockups/
+/CURSOR FILES/elaya-skills/
+/CURSOR FILES/Carbon-Sense-Hero-Reel-Brief-for-Grok.docx
+/.cursor/rules/landing-page-design.md
+/.cursor/rules/redesign-existing-projects.md
+/.cursor/rules/unslop-landing.md
