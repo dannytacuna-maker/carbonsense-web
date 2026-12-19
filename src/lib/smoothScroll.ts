@@ -4,7 +4,7 @@ export const HASH_OFFSET = -72;
 
 export function shouldUseLenis() {
   if (typeof window === "undefined") return false;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  if (window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse), (hover: none)").matches) return false;
   const cores = navigator.hardwareConcurrency ?? 8;
   if (cores > 0 && cores <= 4) return false;
   const saveData =

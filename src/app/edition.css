@@ -141,13 +141,14 @@
 .strip-label span { line-height: 1.17; text-align: left; }
 .strip-details { display: none; }
 .strips a[data-open="true"] .strip-label { opacity: 0; }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-aspect-ratio: 2/3), (pointer: coarse) and (orientation: portrait), (pointer: coarse) and (max-height: 530px) {
   .archive.edition-page { padding: 94px 14px 52px; }
   .archive .archive-heading { margin: 0 4px 24px; gap: 10px; }
   .archive-heading p { font-size: 16px; }
   .spread { display: block; }
   .spread-copy { display: none; }
-  .strips { --row: 76px; }
+  .strips { --row: clamp(76px, 11vw, 118px); }
+  .strips a .strip-label { font-size: clamp(14px, 2.3vw, 24px); }
   .strip-details {
     display: flex;
     position: absolute;
@@ -224,7 +225,7 @@
 .edition-footer > div:last-child { border-color: #ffffff36; }
 .edition-footer > div:last-child > div { padding-inline: 0; max-width: none; gap: 12px; }
 
-@media (max-width: 830px) {
+@media (max-width: 830px), (max-aspect-ratio: 2/3), (pointer: coarse) and (orientation: portrait), (pointer: coarse) and (max-height: 530px) {
   .archive-heading, .support-lines section { flex-direction: column; align-items: flex-start; gap: 16px; }
   .archive-heading { margin: 30px 0; }
   .about-copy, .expert-spread { grid-template-columns: 1fr; }

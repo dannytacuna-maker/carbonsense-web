@@ -38,7 +38,7 @@ function StoryPanel({ story, index, count, position, select }: {
         className="cylinder-link" data-cue="read"
         onFocus={event => { if (event.currentTarget.matches(":focus-visible")) select(); }}>
         <Image src={story.image} alt="" draggable={false} fill
-          sizes="(max-width: 700px) 72vw, (max-width: 1120px) 34vw, 23vw" />
+          sizes="(max-width: 600px) 72vw, (max-aspect-ratio: 2/3) 64vw, (orientation: portrait) 40vw, (max-width: 820px) 40vw, (max-width: 1150px) 28vw, 23vw" />
         <span className="cylinder-meta">{story.byline}</span>
         <h3 className="display">{story.title}</h3>
         <span className="cylinder-time">{story.readTime} min read <span aria-hidden>↗</span></span>

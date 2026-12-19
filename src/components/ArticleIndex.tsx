@@ -49,7 +49,7 @@ export function ArticleIndex({ entries }: { entries: Entry[] }) {
                   setActive(index);
                 }
               }}>
-              <Image src={item.image} alt="" fill sizes="(max-width: 760px) 100vw, 48vw" />
+              <Image src={item.image} alt="" fill sizes="(max-width: 760px) 100vw, (orientation: portrait) 100vw, (max-height: 530px) 100vw, 48vw" />
               <span className="strip-label" aria-hidden="true"><b>{number(index + 1)}</b><span>{item.title}</span></span>
               <span className="strip-details" aria-hidden="true">
                 <small>{item.date} · {item.readTime} min read</small>

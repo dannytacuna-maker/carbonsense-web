@@ -152,17 +152,26 @@ export function SignalPanel() {
     const intro = pane.querySelector<HTMLElement>(".desk-intro")!;
     const slots = [...pane.querySelectorAll<HTMLElement>(".signal-slot")];
     let frame = 0;
+    const previous: number[] = [];
+    let wasPinned = false;
     function draw() {
       frame = 0;
       const rect = section.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > innerHeight + 20) return;
       const pinned = getComputedStyle(pane).position === "sticky";
+      if (pinned !== wasPinned) {
+        previous.length = 0;
+        wasPinned = pinned;
+      }
       const progress = clamp(-rect.top / Math.max(1, rect.height - pane.offsetHeight));
+      const runs = slots.map((slot, i) => pinned ? (progress - .025 - i * .19) / .42
+        : (innerHeight - slot.getBoundingClientRect().top) / Math.min(innerHeight * .6, 380));
       const lift = (1 - clamp(progress / .34)) ** 2;
       intro.style.transform = pinned ? "translateY(" + lift * pane.offsetHeight * .11 + "px)" : "";
       slots.forEach((slot, i) => {
-        const run = pinned ? (progress - .025 - i * .19) / .42
-          : (innerHeight - slot.getBoundingClientRect().top) / Math.min(innerHeight * .6, 380);
+        const run = Math.max(0, Math.min(1.22, runs[i]));
+        if (previous[i] === run) return;
+        previous[i] = run;
         const t = clamp(run);
         const u = 1 - t;
         const side = i === 0 || (!pinned && i === 2) ? -1 : 1;
@@ -182,9 +191,11 @@ export function SignalPanel() {
     draw();
     const resize = new ResizeObserver(queue);
     resize.observe(pane);
+    window.addEventListener("resize", queue);
     window.addEventListener("scroll", queue, { passive: true });
     return () => {
       resize.disconnect();
+      window.removeEventListener("resize", queue);
       window.removeEventListener("scroll", queue);
       cancelAnimationFrame(frame);
       intro.style.transform = "";
