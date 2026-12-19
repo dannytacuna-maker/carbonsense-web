@@ -62,7 +62,6 @@ export function SitePointer({ intro = false }: { intro?: boolean }) {
 
   useEffect(() => {
     const pointer = dot.current!;
-    // Keep the mark centered until the first real mouse position is known.
     x.jump(window.innerWidth / 2);
     y.jump(window.innerHeight / 2);
     const root = document.documentElement;

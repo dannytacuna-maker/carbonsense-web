@@ -27,7 +27,7 @@ export function ArticleIndex({ entries }: { entries: Entry[] }) {
             <h2 className="display">{entry.title}</h2>
             <p>{entry.byline}</p>
           </motion.div>
-          <Link className="spread-read" href={`/articles/${entry.slug}`}>Read article ↗</Link>
+          <Link prefetch={false} className="spread-read" href={`/articles/${entry.slug}`}>Read article ↗</Link>
         </div>
         <p className="spread-deck">{entry.deck}</p>
       </div>

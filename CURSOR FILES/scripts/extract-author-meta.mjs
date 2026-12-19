@@ -30,8 +30,6 @@ for (const [file, label] of files) {
     const htmlName = file === "juan-acuna" ? "Juan-Acuna.html" : `${file}.html`;
     const html = await (await fetch(`${BASE}/${htmlName}`)).text();
     const li = html.match(/https?:\/\/(?:www\.)?linkedin\.com\/in\/[A-Za-z0-9\-_%]+/i);
-    const role = html.match(/<p class="[^"]*author[^"]*"[^>]*>([^<]+)/i)
-      || html.match(/markets[^\n<]{0,80}|Climate[^\n<]{0,80}|Electricity[^\n<]{0,80}/);
     console.log("LI:", li?.[0] || "none");
   } catch {}
 }

@@ -34,7 +34,7 @@ function StoryPanel({ story, index, count, position, select }: {
   return (
     <motion.article className="cylinder-panel" style={{ transform }}
       aria-roledescription="slide" aria-label={`${index + 1} of ${count}`}>
-      <Link href={`/articles/${story.slug}`} draggable={false}
+      <Link prefetch={false} href={`/articles/${story.slug}`} draggable={false}
         className="cylinder-link" data-cue="read"
         onFocus={event => { if (event.currentTarget.matches(":focus-visible")) select(); }}>
         <Image src={story.image} alt="" draggable={false} fill

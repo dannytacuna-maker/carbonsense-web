@@ -14,68 +14,54 @@ export function RevealLines({ lines }: { lines: readonly string[] }) {
     const section = sectionRef.current?.closest("h2, section");
     if (!section) return;
 
-    const letters = () => lettersRef.current.filter(Boolean) as HTMLSpanElement[];
+    const letters = lettersRef.current.filter(Boolean) as HTMLSpanElement[];
 
     const setCount = (count: number) => {
-      letters().forEach((el, i) => {
+      letters.forEach((el, i) => {
         el.classList.toggle("is-on", i < count);
       });
     };
 
     if (reduce) {
-      setCount(letters().length);
+      setCount(letters.length);
       return;
     }
 
     let frame = 0;
-    let running = false;
     let lastCount = -1;
 
     const update = () => {
-      const els = letters();
-      if (els.length === 0) return;
+      frame = 0;
+      if (letters.length === 0) return;
       const rect = section.getBoundingClientRect();
       const viewport = window.innerHeight || 1;
       const start = viewport * 0.75;
       const end = viewport * 0.28;
       const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
-      const count = Math.round(progress * els.length);
+      const count = Math.round(progress * letters.length);
       if (count !== lastCount) {
         lastCount = count;
         setCount(count);
       }
     };
 
-    const loop = () => {
-      update();
-      if (running) frame = requestAnimationFrame(loop);
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
     };
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          if (!running) {
-            running = true;
-            frame = requestAnimationFrame(loop);
-          }
-        } else {
-          running = false;
-          cancelAnimationFrame(frame);
-          update();
-        }
-      },
-      { root: null, threshold: [0, 0.05, 0.25, 0.5, 0.75, 1], rootMargin: "20% 0px 20% 0px" }
-    );
-
+    const observer = new IntersectionObserver(schedule);
     observer.observe(section);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     update();
 
     return () => {
-      running = false;
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [reduce]);
+  }, [lines, reduce]);
 
   let letterIndex = 0;
   return (
