@@ -60,7 +60,6 @@ function Emissions() {
   return <span ref={ref}>—</span>;
 }
 
-// Only the paper shell is segmented. The live counter and controls each mount once.
 function Curl({ depth = 0 }: { depth?: number }) {
   return <span className="signal-fold">
     {depth < 11 && <Curl depth={depth + 1} />}
@@ -78,7 +77,7 @@ function SignalVideo({ clip, flipped }: { clip: string; flipped: boolean }) {
     let visible = false;
     const sync = () => {
       if (visible && !document.hidden) {
-        video.play().catch(() => { /* Keep the poster if playback is blocked. */ });
+        video.play().catch(() => {});
       } else video.pause();
     };
     const observer = new IntersectionObserver(([entry]) => {

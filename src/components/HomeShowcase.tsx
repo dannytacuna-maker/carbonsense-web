@@ -26,7 +26,6 @@ function StoryPanel({ story, index, count, position, select }: {
   position: MotionValue<number>;
   select: () => void;
 }) {
-  // The axis is between the reader and the cards. Wrap on the hidden side.
   const transform = useTransform(position, value => {
     const distance = wrap(index - value + count / 2, count) - count / 2;
     return `rotateY(${-18 * distance}deg)`;

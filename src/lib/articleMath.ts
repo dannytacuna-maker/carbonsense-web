@@ -1,6 +1,5 @@
 import katex from "katex";
 
-// A closing inline delimiter cannot be the start of the next price in prose.
 const MATH_PATTERN =
   /\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$\$([\s\S]+?)\$\$|\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\d)/g;
 

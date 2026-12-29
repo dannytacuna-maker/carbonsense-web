@@ -2,7 +2,10 @@
 
 Next.js site for [Carbon Sense](https://carbonsense.net) — climate economics desk.
 
-**Live preview:** https://carbonsense-web-tau.vercel.app
+**Owner review (new site):** https://carbonsense-web-tau.vercel.app  
+**Repository:** https://github.com/dannytacuna-maker/carbonsense-web  
+
+`carbonsense.net` still serves the previous site until DNS is pointed at this Vercel project.
 
 ## Stack
 
@@ -55,9 +58,8 @@ Point `carbonsense.net` DNS to the Vercel project when you are ready to go live 
 | Interactive Spain charts | `public/assets/` |
 | Article hero images | `public/assets/article_imgs/` |
 
-## Repo handoff
+## Publish
 
-1. Transfer or invite collaborators on GitHub:
-   https://github.com/dannytacuna-maker/carbonsense-web
-2. In Vercel → Project → Settings → Git, confirm the same repo is connected and the team owns the project.
-3. Transfer the Vercel project to the client team if needed (Settings → General → Transfer).
+1. Review the preview: https://carbonsense-web-tau.vercel.app
+2. Keep this GitHub repo connected to the Vercel project `carbonsense-web`.
+3. When ready, point `carbonsense.net` DNS at the Vercel project.

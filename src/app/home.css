@@ -197,7 +197,6 @@
   text-wrap: balance;
 }
 .home-edition h2 + p { font-size: 18px; text-wrap: pretty; }
-/* Lenis already accounts for the fixed header. */
 html.lenis .home-edition #recent-pieces { scroll-margin-top: 0; }
 #recent-pieces {
   --pitch: 20.6vw;

@@ -1,6 +1,5 @@
 export type TocItem = { id: string; text: string; level: number };
 
-/** Inject heading ids and build TOC (Word migrations often use h1 sections). */
 export function withToc(html: string): { html: string; toc: TocItem[] } {
   const toc: TocItem[] = [];
   let i = 0;

@@ -2,14 +2,3 @@ CURSOR FILES/
 .cursor/
 AGENTS.md
 *.tsbuildinfo
-public/brand/_crops/
-public/brand/logo-lockup-source.png
-public/brand/logo-mark-preview.png
-public/brand/logo3-live.png
-public/brand/identity-sheet*.jpg
-CURSOR FILES/**
-.cursor/**
-.vercel/qa/**
-**/*.webm
-**/homepage-promo.mp4
-**/kargul-ref.mp4

@@ -1,4 +1,3 @@
-// Use stills from the publication's reel when the original illustration is a chart.
 const stills: Record<string, string> = {
   "the-spanish-economy-and-climate-change": "/hero/port.jpg",
   "carbon-budgets-from-concept-to-implementation": "/hero/wind.jpg",
